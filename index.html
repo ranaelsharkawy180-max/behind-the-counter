@@ -134,6 +134,7 @@
 (function(){
   "use strict";
   var MANIFEST = [[0,66088],[66088,12122],[78210,21658],[99868,70966],[170834,44610],[215444,80186],[295630,46002],[341632,69052],[410684,67572],[478256,49244],[527500,78990],[606490,66038],[672528,60724],[733252,64486],[797738,68794],[866532,62284],[928816,72450],[1001266,79676],[1080942,75580],[1156522,52938],[1209460,65186],[1274646,64404],[1339050,73688],[1412738,75180],[1487918,62494],[1550412,69110],[1619522,82402],[1701924,78574],[1780498,69570],[1850068,60470],[1910538,20604],[1931142,73470],[2004612,71540],[2076152,75608],[2151760,71944],[2223704,71986],[2295690,48620],[2344310,65516],[2409826,74862],[2484688,78018],[2562706,65146],[2627852,63956],[2691808,65650],[2757458,66034],[2823492,60722],[2884214,6906]];      // [[offset, length], ...] into pages.bin
+  var AUDIOMAN = {"0":[0,103485],"5":[103485,327981],"6":[431466,306093],"7":[737559,373341],"8":[1110900,340941],"9":[1451841,323373],"10":[1775214,327981],"11":[2103195,401565],"12":[2504760,362685],"13":[2867445,568605],"14":[3436050,446061],"15":[3882111,362973]};
   var NARRATION = {};               // spread index -> audio URL, filled when recordings exist
 
   var PAGES = [];
@@ -302,6 +303,10 @@
   fetch('pages.bin').then(function(r){
     if(!r.ok) throw new Error('pages.bin ' + r.status);
     return r.arrayBuffer();
+  }).catch(function(err){
+    el('loading').textContent = 'The pages could not be loaded. Please refresh.';
+    if(window.console) console.error(err);
+    throw err;
   }).then(function(buf){
     PAGES = MANIFEST.map(function(m){
       var bytes = new Uint8Array(buf, m[0], m[1]);
@@ -310,8 +315,18 @@
     el('loading').hidden = true;
     el('bookView').hidden = false;
     render();
+    return fetch('audio.bin').catch(function(){ return null; });
+  }).then(function(r){
+    if(!r || !r.ok) return null;
+    return r.arrayBuffer();
+  }).then(function(ab){
+    if(!ab) return;
+    Object.keys(AUDIOMAN).forEach(function(k){
+      var m = AUDIOMAN[k];
+      NARRATION[k] = URL.createObjectURL(new Blob([new Uint8Array(ab, m[0], m[1])], { type:'audio/mpeg' }));
+    });
+    syncAudio();
   }).catch(function(err){
-    el('loading').textContent = 'The pages could not be loaded. Please refresh.';
     if(window.console) console.error(err);
   });
 })();
