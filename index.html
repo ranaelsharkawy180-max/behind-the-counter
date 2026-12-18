@@ -11,6 +11,7 @@
     --teal:#2f5d57; --ochre:#a8762f; --hair:#d8d2c2;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html,body{margin:0;padding:0}
   body{
     background:var(--paper); color:var(--ink);
@@ -315,7 +316,7 @@
     el('loading').hidden = true;
     el('bookView').hidden = false;
     render();
-    return fetch('audio.bin').catch(function(){ return null; });
+    return fetch('narration.bin').catch(function(){ return null; });
   }).then(function(r){
     if(!r || !r.ok) return null;
     return r.arrayBuffer();
