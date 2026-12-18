@@ -31,7 +31,7 @@
 
   /* ---------- the open book ---------- */
   .book{
-    position:relative;width:100%;aspect-ratio:1.414/1;
+    position:relative;width:100%;aspect-ratio:1.40952/1;
     perspective:2400px;perspective-origin:50% 45%;
     touch-action:pan-y;user-select:none;-webkit-user-select:none;
     background:#1d2a26;border-radius:4px;overflow:hidden;
@@ -42,7 +42,7 @@
   .half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}
   .half.left{left:0} .half.right{right:0}
   .page{position:relative;width:100%;height:100%;background:var(--page)}
-  .page img{width:100%;height:100%;object-fit:cover;display:block}
+  .page img{width:100%;height:100%;object-fit:contain;display:block;background:var(--page)}
   .half.left .shade{position:absolute;inset:0;background:linear-gradient(to left,rgba(20,30,26,.30),rgba(20,30,26,0) 22%);pointer-events:none}
   .half.right .shade{position:absolute;inset:0;background:linear-gradient(to right,rgba(20,30,26,.30),rgba(20,30,26,0) 22%);pointer-events:none}
   .spine{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:rgba(16,24,21,.45);pointer-events:none}
@@ -52,7 +52,7 @@
     transform-style:preserve-3d;transform-origin:left center;will-change:transform;z-index:5;
   }
   .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--page)}
-  .face img{width:100%;height:100%;object-fit:cover;display:block}
+  .face img{width:100%;height:100%;object-fit:contain;display:block;background:var(--page)}
   .front{transform:rotateY(0deg)}
   .back{transform:rotateY(180deg)}
   .front::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(20,30,26,0) 78%,rgba(20,30,26,.22))}
@@ -135,7 +135,7 @@
 (function(){
   "use strict";
   var MANIFEST = [[0,66088],[66088,12122],[78210,21658],[99868,70966],[170834,44610],[215444,80186],[295630,46002],[341632,69052],[410684,67572],[478256,49244],[527500,78990],[606490,66038],[672528,60724],[733252,64486],[797738,68794],[866532,62284],[928816,72450],[1001266,79676],[1080942,75580],[1156522,52938],[1209460,65186],[1274646,64404],[1339050,73688],[1412738,75180],[1487918,62494],[1550412,69110],[1619522,82402],[1701924,78574],[1780498,69570],[1850068,60470],[1910538,20604],[1931142,73470],[2004612,71540],[2076152,75608],[2151760,71944],[2223704,71986],[2295690,48620],[2344310,65516],[2409826,74862],[2484688,78018],[2562706,65146],[2627852,63956],[2691808,65650],[2757458,66034],[2823492,60722],[2884214,6906]];      // [[offset, length], ...] into pages.bin
-  var AUDIOMAN = {"0":[0,103485],"5":[103485,327981],"6":[431466,306093],"7":[737559,373341],"8":[1110900,340941],"9":[1451841,323373],"10":[1775214,327981],"11":[2103195,401565],"12":[2504760,362685],"13":[2867445,568605],"14":[3436050,446061],"15":[3882111,362973]};
+  var AUDIOMAN = {"0":[0,103485],"8":[103485,327981],"9":[431466,306093],"10":[737559,373341],"11":[1110900,340941],"12":[1451841,323373],"13":[1775214,327981],"14":[2504760,362685],"15":[2867445,568605],"16":[3436050,446061],"17":[3882111,362973]};
   var NARRATION = {};               // spread index -> audio URL, filled when recordings exist
 
   var PAGES = [];
